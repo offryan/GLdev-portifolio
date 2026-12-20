@@ -7,12 +7,21 @@ Software (Lei nº 9.609/1998).
 
 O código está público apenas para fins de portfólio e avaliação.
 
+AUTORIZAÇÃO ESPECIAL
+  O autor autoriza George Lucas da Silva Leite (conta GitHub "glucas290"),
+  nominalmente e sem necessidade de nova permissão, a clonar, copiar, fazer
+  "fork", modificar, publicar e manter este projeto, incluindo hospedá-lo e
+  atualizá-lo em seu próprio nome e em sua própria conta. Essa autorização é
+  pessoal e intransferível: não se estende a terceiros, e todas as demais
+  regras abaixo continuam valendo para qualquer outra pessoa.
+
 O QUE É PERMITIDO
   - Ver o código pelo GitHub e lê-lo para avaliar o trabalho do autor.
   - Usar as demonstrações publicadas e os aplicativos disponibilizados
     oficialmente pelo autor, apenas para conhecer o projeto.
 
 O QUE NÃO É PERMITIDO SEM AUTORIZAÇÃO POR ESCRITO DO AUTOR
+  (exceto a pessoa nomeada em "AUTORIZAÇÃO ESPECIAL")
   - Copiar, reproduzir ou reaproveitar o código, no todo ou em parte.
   - Modificar o código ou criar trabalhos derivados a partir dele.
   - Distribuir, publicar, sublicenciar, vender ou alugar o código ou os
