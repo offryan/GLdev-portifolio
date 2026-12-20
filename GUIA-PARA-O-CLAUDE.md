@@ -120,7 +120,7 @@ O Claude **não deve** mesclar nem enviar direto para a `main` sem o George pedi
 
 | Item | Detalhe | Dono / onde ficam os acessos |
 | --- | --- | --- |
-| Código | GitHub: repositório `offryan/GLdev-portifolio` | Ryan (dono atual). **Pendente:** transferir o repositório ou adicionar o George como colaborador com permissão de escrita |
+| Código | GitHub: repositório `offryan/GLdev-portifolio` | Ryan (dono atual). O George (`glucas290`) já é **colaborador** do repositório (repositório público). Opcional: transferir a propriedade para ele |
 | Hospedagem | Vercel, projeto `gldev` (conta/time `offryans-projects`), publica a `main` sozinha | Ryan (dono atual). **Pendente:** convidar o George para o time ou transferir o projeto |
 | Domínio | `gldev.com.br`, registrado no Registro.br | Conta do Registro.br de quem comprou o domínio |
 | DNS | Registros no Registro.br apontando para a Vercel (A do apex; CNAME do `www`) | Registro.br |
@@ -131,7 +131,7 @@ O Claude **não deve** mesclar nem enviar direto para a `main` sem o George pedi
 Detalhes de domínio/DNS/certificado: `docs/PUBLICACAO.md`.
 
 **Passagem de responsabilidade (checklist para o Ryan e o George):**
-- [ ] George aceita o convite (ou recebe a transferência) do repositório no GitHub
+- [x] George é colaborador do repositório no GitHub (confirmar que a permissão é de escrita) — opcional: transferir a propriedade para ele
 - [ ] George entra no time da Vercel (ou o projeto é transferido para a conta dele)
 - [ ] Conferir que o domínio `gldev.com.br` está na conta do Registro.br do George (ou trocar o titular/contato)
 - [ ] George ativa verificação em duas etapas no GitHub, Vercel e Registro.br
