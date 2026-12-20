@@ -162,3 +162,58 @@ Detalhes de domínio/DNS/certificado: `docs/PUBLICACAO.md`.
 - "Troque o currículo pelo PDF em anexo."
 - "Adicione a experiência na empresa Y (cargo, período e conquistas)."
 - Sempre termine com: "Rode o build, abra o PR e me mande o link da prévia."
+
+---
+
+## 11. Migração: o George assume o site (fork + Vercel dele, sem custo)
+
+Objetivo: o site passa a rodar na **conta gratuita (Hobby) da Vercel do George**, ligada ao
+**fork** dele do repositório. O projeto antigo na Vercel do Ryan é desligado. Nada disso custa.
+
+**Sobre "chaves":** este site **não usa nenhuma chave, token ou variável de ambiente**
+(é estático: não há `.env`, nem API própria). Não existe segredo para copiar. O que se
+reconfigura são apenas a ligação Vercel ↔ GitHub e o domínio/DNS, descritos abaixo. As
+únicas informações que parecem "chaves" são os registros de DNS, que não são secretos.
+
+### Dados que o Claude precisa (todos públicos)
+
+| Item | Valor |
+| --- | --- |
+| Repositório original | `offryan/GLdev-portifolio` (público) |
+| Domínio principal | `gldev.com.br` (sem www) |
+| Domínio secundário | `www.gldev.com.br` → redireciona para `gldev.com.br` |
+| Build command | `npm run build` (a Vercel detecta o Vite sozinha) |
+| Pasta de saída | `dist` |
+| Node.js | 20 ou mais recente |
+| Variáveis de ambiente | nenhuma |
+| DNS do apex | registro **A** `gldev.com.br` → `216.198.79.1` |
+| DNS do www | registro **CNAME** `www` → `cname.vercel-dns.com` (ou o valor que a Vercel mostrar na tela de Domains) |
+| Verificação | registro **TXT** `_vercel` com o valor que a Vercel gerar **no projeto novo** (os valores do projeto antigo não servem) |
+
+### Passo a passo (o George faz os cliques; o Claude guia e confere)
+
+1. **Fork:** no GitHub, abrir `offryan/GLdev-portifolio` → **Fork** → criar na conta `glucas290`.
+   Clonar o fork. Daqui em diante, o fork é o repositório "de verdade" (branches e PRs dentro dele).
+2. **Vercel nova:** entrar em vercel.com com o GitHub `glucas290` (plano Hobby). **Add New → Project**,
+   escolher o fork, **Deploy**. Conferir o site no endereço `*.vercel.app`.
+3. **Domínio (parte sensível, fazer em horário calmo):**
+   1. Ryan remove `gldev.com.br` e `www.gldev.com.br` em **Settings → Domains** do projeto antigo.
+   2. George adiciona os dois domínios no projeto novo (**Settings → Domains**); deixar o `www`
+      redirecionando para `gldev.com.br`.
+   3. Se a Vercel pedir um registro TXT `_vercel`, o George o cria no **Registro.br** (Painel → domínio → DNS).
+      Os registros A e CNAME já existem e não mudam.
+   4. Esperar o certificado HTTPS (alguns minutos, às vezes mais para o `www`).
+4. **Conferir:** `https://gldev.com.br` e `https://www.gldev.com.br` abrem com cadeado; `/projetos/radar-inflacao`
+   carrega o painel; recarregar uma página interna (ex.: `/projetos/...`) não dá 404.
+5. **Desligar o antigo:** só depois do passo 4, o Ryan apaga o projeto `gldev` da Vercel dele.
+6. **Atualizar este guia:** trocar `offryan/GLdev-portifolio` pelo fork em todas as seções
+   (itens "Código", "Hospedagem" e este passo a passo) e marcar o checklist da seção 7.
+
+### Cuidados
+
+- Um domínio só pode estar em **um** projeto da Vercel: por isso o Ryan remove antes de o George adicionar.
+- Não apague o projeto antigo antes de o novo estar funcionando com o domínio.
+- O fork é uma cópia separada: mudanças futuras do Ryan no original **não** chegam sozinhas.
+  O Ryan deve parar de editar o original, ou o George deve puxá-las explicitamente se for o caso.
+- O Claude do George **não precisa de senha** de Vercel, GitHub ou Registro.br: orienta e confere,
+  e o George executa os cliques com a própria conta logada.
