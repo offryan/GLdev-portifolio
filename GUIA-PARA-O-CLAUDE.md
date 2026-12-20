@@ -190,7 +190,21 @@ reconfigura são apenas a ligação Vercel ↔ GitHub e o domínio/DNS, descrito
 | DNS do www | registro **CNAME** `www` → `cname.vercel-dns.com` (ou o valor que a Vercel mostrar na tela de Domains) |
 | Verificação | registro **TXT** `_vercel` com o valor que a Vercel gerar **no projeto novo** (os valores do projeto antigo não servem) |
 
-### Passo a passo (o George faz os cliques; o Claude guia e confere)
+### Como executar: o Claude faz os passos no navegador
+
+Se o Claude do George tiver navegador (o navegador integrado do app desktop ou a extensão
+**Claude in Chrome**), ele deve **executar os passos abaixo sozinho nos painéis**, em vez de
+só explicar. Divisão de trabalho:
+
+- **O George** abre o navegador, **faz o login** (GitHub, Vercel, Registro.br, com senha e
+  verificação em duas etapas) e resolve captchas. A senha é digitada por ele, nunca passada ao Claude.
+- **O Claude** faz o resto: fork, importar o projeto, adicionar domínios, criar registros DNS, conferir os resultados.
+- **Antes de ações que não se desfazem** (remover domínio, apagar projeto, trocar DNS, transferir repositório),
+  o Claude descreve o que vai fazer e **espera o OK do George**.
+- A parte do Ryan (remover o domínio e apagar o projeto antigo na Vercel dele) só ele pode fazer, logado na conta dele.
+- Se o navegador não estiver disponível, o Claude guia o George passo a passo, como na lista abaixo.
+
+### Passo a passo
 
 1. **Fork:** no GitHub, abrir `offryan/GLdev-portifolio` → **Fork** → criar na conta `glucas290`.
    Clonar o fork. Daqui em diante, o fork é o repositório "de verdade" (branches e PRs dentro dele).
@@ -215,5 +229,5 @@ reconfigura são apenas a ligação Vercel ↔ GitHub e o domínio/DNS, descrito
 - Não apague o projeto antigo antes de o novo estar funcionando com o domínio.
 - O fork é uma cópia separada: mudanças futuras do Ryan no original **não** chegam sozinhas.
   O Ryan deve parar de editar o original, ou o George deve puxá-las explicitamente se for o caso.
-- O Claude do George **não precisa de senha** de Vercel, GitHub ou Registro.br: orienta e confere,
-  e o George executa os cliques com a própria conta logada.
+- O Claude do George **não precisa de senha** de Vercel, GitHub ou Registro.br: o George faz o login
+  no navegador e o Claude executa os passos com a sessão já logada (ou orienta, se não houver navegador).
