@@ -109,7 +109,7 @@ function htmlInicial() {
 }
 
 function htmlProjeto(projeto: (typeof projetos)[number]) {
-  const chips = projeto.tecnologias.slice(0, 4).map((c) => `<span>${c}</span>`).join('');
+  const chips = (projeto.etiquetas ?? projeto.tecnologias.slice(0, 4)).map((c) => `<span>${c}</span>`).join('');
   const tamanhoTitulo = projeto.titulo.length > 32 ? 54 : 64;
   const lado = projeto.capa
     ? `<div class="janela"><div class="barra"><i></i><i></i><i></i></div><img src="${imagem(projeto.capa)}"></div>`

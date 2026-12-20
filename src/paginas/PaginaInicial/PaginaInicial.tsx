@@ -1,4 +1,5 @@
 import { Abertura } from '@/secoes/Abertura/Abertura';
+import { Artigos } from '@/secoes/Artigos/Artigos';
 import { Contato } from '@/secoes/Contato/Contato';
 import { Experiencia } from '@/secoes/Experiencia/Experiencia';
 import { Formacao } from '@/secoes/Formacao/Formacao';
@@ -16,6 +17,7 @@ export function PaginaInicial() {
       <Projetos />
       <Experiencia />
       <Formacao />
+      <Artigos />
       <Contato />
     </>
   );

@@ -19,6 +19,7 @@ export const habilidades: GrupoHabilidades[] = [
       'Testes de qualidade de dados',
       'GitHub Actions (CI/CD)',
       'Parquet / CSV',
+      'Docker',
     ],
   },
   {
@@ -31,7 +32,17 @@ export const habilidades: GrupoHabilidades[] = [
     titulo: 'BI & Visualização',
     icone: 'graficos',
     descricao: 'Dashboards gerenciais que contam a história por trás dos números.',
-    itens: ['Power BI', 'DAX avançado', 'Linguagem M', 'PBIP / TMDL', 'Storytelling com dados', 'Excel / VBA'],
+    itens: [
+      'Power BI',
+      'DAX avançado',
+      'Linguagem M',
+      'PBIP / TMDL',
+      'Storytelling com dados',
+      'Excel / VBA',
+      'Séries temporais (SARIMA)',
+      'Machine learning (Ridge, LightGBM)',
+      'MLflow',
+    ],
   },
   {
     titulo: 'Automação & Dev',

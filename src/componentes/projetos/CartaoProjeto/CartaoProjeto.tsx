@@ -61,7 +61,7 @@ export function CartaoProjeto({ projeto, indice }: CartaoProjetoProps) {
         <h3>{projeto.titulo}</h3>
         <p>{projeto.resumo}</p>
         <ul className={styles.tecnologias}>
-          {projeto.tecnologias.slice(0, 4).map((tecnologia) => (
+          {(projeto.etiquetas ?? projeto.tecnologias.slice(0, 4)).map((tecnologia) => (
             <li key={tecnologia}>{tecnologia}</li>
           ))}
         </ul>

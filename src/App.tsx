@@ -13,6 +13,9 @@ import { PaginaInicial } from '@/paginas/PaginaInicial/PaginaInicial';
 const PaginaProjeto = lazy(() =>
   import('@/paginas/PaginaProjeto/PaginaProjeto').then((m) => ({ default: m.PaginaProjeto })),
 );
+const PaginaArtigo = lazy(() =>
+  import('@/paginas/PaginaArtigo/PaginaArtigo').then((m) => ({ default: m.PaginaArtigo })),
+);
 const PaginaNaoEncontrada = lazy(() =>
   import('@/paginas/PaginaNaoEncontrada/PaginaNaoEncontrada').then((m) => ({ default: m.PaginaNaoEncontrada })),
 );
@@ -31,6 +34,7 @@ export function App() {
           <Routes>
             <Route path="/" element={<PaginaInicial />} />
             <Route path="/projetos/:slug" element={<PaginaProjeto />} />
+            <Route path="/artigos/:slug" element={<PaginaArtigo />} />
             <Route path="*" element={<PaginaNaoEncontrada />} />
           </Routes>
         </Suspense>

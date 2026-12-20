@@ -10,7 +10,7 @@ export interface Trecho {
 const PALAVRAS: Record<LinguagemCodigo, string[]> = {
   Python: ['def', 'class', 'return', 'if', 'elif', 'else', 'for', 'while', 'in', 'not', 'and', 'or', 'import', 'from', 'as', 'try', 'except', 'finally', 'with', 'raise', 'None', 'True', 'False', 'lambda', 'pass', 'continue', 'break', 'is', 'yield'],
   SQL: ['SELECT', 'FROM', 'WHERE', 'AND', 'OR', 'JOIN', 'LEFT', 'INNER', 'OUTER', 'FULL', 'ON', 'GROUP', 'BY', 'ORDER', 'AS', 'WITH', 'CASE', 'WHEN', 'THEN', 'ELSE', 'END', 'NULL', 'IS', 'NOT', 'IN', 'BETWEEN', 'DISTINCT', 'SUM', 'COUNT', 'MAX', 'MIN'],
-  DAX: ['measure', 'column', 'table', 'VAR', 'RETURN', 'CALCULATE', 'DIVIDE', 'COUNTROWS', 'FILTER', 'ALL', 'SUM', 'IF', 'SELECTEDVALUE', 'MAX', 'MIN', 'BLANK', 'AND', 'OR', 'NOT', 'SWITCH', 'TRUE', 'FALSE', 'FORMAT', 'formatString', 'displayFolder', 'lineageTag'],
+  DAX: ['measure', 'column', 'table', 'VAR', 'RETURN', 'CALCULATE', 'DIVIDE', 'COUNTROWS', 'FILTER', 'REMOVEFILTERS', 'ISBLANK', 'ALL', 'SUM', 'IF', 'SELECTEDVALUE', 'MAX', 'MIN', 'BLANK', 'AND', 'OR', 'NOT', 'SWITCH', 'TRUE', 'FALSE', 'FORMAT', 'formatString', 'displayFolder', 'lineageTag'],
   'Power Query (M)': ['let', 'in', 'each', 'if', 'then', 'else', 'and', 'or', 'not', 'as', 'null', 'true', 'false', 'try', 'otherwise', 'type', 'optional', 'expression', 'lineageTag', 'queryGroup'],
   JavaScript: ['const', 'let', 'var', 'function', 'return', 'if', 'else', 'for', 'while', 'import', 'from', 'export', 'new', 'class', 'true', 'false', 'null', 'undefined', 'async', 'await'],
   Texto: [],

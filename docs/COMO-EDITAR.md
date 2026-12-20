@@ -90,6 +90,14 @@ O nome da aba pode ser trocado com `rotulo: 'Nome da aba'`.
 
 **Subtítulo da página:** por padrão, a página do projeto repete o `resumo` do card. Para um texto diferente, preencha `subtitulo`.
 
+**Campos opcionais do projeto:**
+
+- `descricaoSeo`: descrição para o Google e para a prévia do link (sem ela, usa o `resumo`).
+- `tambemEm`: outras categorias em que o projeto também aparece nos filtros (ex.: `['Pipeline de dados']`).
+- `etiquetas`: as etiquetas do cartão (sem elas, usa as 4 primeiras `tecnologias`).
+- `aviso`: frase pequena no fim da página do projeto.
+- Na aba `powerbi`, `urlCelular` é o endereço da versão vertical do painel: em telas de até 700 px, o site usa essa versão.
+
 **Código:** copie o arquivo para `public/projetos/<slug-do-projeto>/` e aponte `arquivo` para ele.
 Linguagens com cores: `'Python'`, `'SQL'`, `'DAX'`, `'Power Query (M)'`, `'JavaScript'` (ou `'Texto'` sem cores).
 Antes de publicar, confira se o arquivo não tem senhas, endereços internos ou dados de clientes.
@@ -129,13 +137,33 @@ A mais recente primeiro. Use `atual: true` no emprego atual (o marcador fica ver
 - `certificacaoDestaque`: a certificação principal (hoje, a **PL-300 da Microsoft**). O selo aparece flutuando no topo do site e num cartão especial na seção Formação. Preencha `link` com o endereço público da credencial (Microsoft Learn → Perfil → Credenciais → Compartilhar) para mostrar o botão **Verificar credencial**. A imagem do selo fica em `public/certificacoes/`.
 - `formacao` e `certificacoes`: duas listas simples com `titulo`, `instituicao` e `ano`.
 
+## 6. Artigos — pasta `artigos`
+
+Cada artigo é **um arquivo `.md`** em `src/conteudo/artigos/`. O nome do arquivo vira o endereço
+(`meu-artigo.md` → `gldev.com.br/artigos/meu-artigo`). Para publicar: adicione o arquivo e as imagens e pronto — a lista da seção **Artigos** (do mais novo para o mais antigo), a página de leitura e o `sitemap.xml` se montam sozinhos. Enquanto não houver nenhum, a seção mostra o cartão "Em breve".
+
+Copie `src/conteudo/artigos/_modelo.md` (arquivos que começam com `_` são ignorados) e preencha o cabeçalho:
+
+```
+---
+titulo: Título do artigo
+data: 2026-12-20
+resumo: Duas linhas que aparecem na lista de artigos.
+tags: dbt, Power BI
+capa: /artigos/meu-artigo/capa.webp     (opcional)
+---
+Texto do artigo...
+```
+
+No texto vale: `## Subtítulo`, `**negrito**`, `*itálico*`, `` `código` ``, `[link](https://...)`, listas, `> citação`, tabelas, imagens `![Legenda](/artigos/meu-artigo/foto.webp)` e blocos de código com ```` ```sql ````, ```` ```python ````, ```` ```dax ````. Imagens ficam em `public/artigos/<nome-do-artigo>/`.
+
 ---
 
 ## Endereço do site e textos para o Google — `site.ts`
 
 `url` (endereço oficial), `titulo` e `descricao` aparecem no Google e nas prévias do link.
 `resumoPessoa` (frase curta) e `empresaAtual` vão para os dados que o Google lê sobre o George.
-O mapa do site (`sitemap.xml`) e as páginas com prévia de cada projeto são gerados sozinhos no `npm run build`.
+O mapa do site (`sitemap.xml`) e as páginas com prévia de cada projeto e artigo são gerados sozinhos no `npm run build`.
 
 ## Mudando cores
 

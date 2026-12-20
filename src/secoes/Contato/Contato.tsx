@@ -28,7 +28,7 @@ export function Contato() {
         <Revelar className={styles.caixa}>
           <RetratoPerfil />
           <div className={styles.conteudo}>
-            <span className={styles.rotulo}>06 — Contato</span>
+            <span className={styles.rotulo}>07 — Contato</span>
             <h2 className={styles.titulo}>
               Vamos colocar seus dados para <span className="texto-gradiente">trabalhar?</span>
             </h2>

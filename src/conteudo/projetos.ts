@@ -1,6 +1,8 @@
 import type { Projeto } from '@/tipos/conteudo';
 
 const REPOSITORIO = 'https://github.com/glucas290/GLdev/tree/main';
+const PAINEL_RADAR =
+  'https://app.powerbi.com/view?r=eyJrIjoiMGFjZjMyN2EtZmIxYS00YTY1LTgzNjctMjFkOTk4ZjdlZDU3IiwidCI6ImU2OWJmYmEwLTQwZjQtNDMwMi1hZjc4LTJjNTkxYTU3ZmFmYiJ9';
 const PAINEL_ENERGIA = 'https://glucas290.github.io/energia-sin-pipeline/';
 const PAINEL_POWER_BI =
   'https://app.powerbi.com/view?r=eyJrIjoiN2M0MDBjMjEtNjU4NS00NTZhLThkM2YtYjMyM2UzMmQ2ZjljIiwidCI6ImU2OWJmYmEwLTQwZjQtNDMwMi1hZjc4LTJjNTkxYTU3ZmFmYiJ9';
@@ -34,6 +36,97 @@ const PAINEL_POWER_BI =
  * próprio repositório).
  */
 export const projetos: Projeto[] = [
+  {
+    slug: 'radar-inflacao',
+    titulo: 'Radar da Inflação',
+    categoria: 'Business Intelligence',
+    tambemEm: ['Pipeline de dados'],
+    ano: '2026',
+    resumo:
+      'Previsão mensal do IPCA com dados do IBGE e do Banco Central, comparada com a expectativa do mercado. Pipeline diário, modelos de previsão e um painel Power BI com cenários e simulações.',
+    subtitulo:
+      'Quanto a inflação vai subir? Um pipeline diário com dados públicos, modelos que preveem o IPCA e um painel que mostra quem acerta mais: o modelo ou o mercado.',
+    descricaoSeo:
+      'Previsão mensal do IPCA com dados públicos: pipeline com Python e dbt, modelos de previsão e painel Power BI com cenários e simulações.',
+    etiquetas: ['Power BI', 'Python', 'dbt', 'DuckDB', 'Machine Learning'],
+    problema:
+      'A inflação mexe no bolso de todo mundo, mas os números chegam espalhados e em formato de tabela: o IBGE publica o IPCA por produto, o Banco Central publica juros, câmbio e a expectativa do mercado (boletim Focus). Para quem não é da área, é difícil responder perguntas simples: o que mais subiu? Quanto deve subir no mês que vem? Meu salário acompanhou? E dá para confiar em quem prevê?',
+    solucao: [
+      'Pipeline diário que baixa só o que mudou, trata os dados em camadas (bronze, silver e gold) no dbt e separa em quarentena o que o IBGE marca como indisponível.',
+      'Modelos de previsão (SARIMA, Ridge, LightGBM e a combinação dos três), testados sempre com os dados que existiam na data de cada previsão, para não "colar" do futuro.',
+      'Intervalo de confiança calibrado e cenários otimista, intermediário e pessimista para os próximos 12 meses.',
+      'Painel Power BI com simulações: palpite, salário, carrinho de compras, dólar e atacado, no computador e no celular.',
+    ],
+    impacto:
+      'O painel responde em poucos cliques o que antes exigia juntar várias tabelas, e é honesto sobre a própria qualidade. O modelo erra, em média, 0,26 ponto no IPCA do mês: menos que a referência sazonal (0,33), mas mais que o mercado (0,17). Em vez de esconder isso, o painel tem um placar com o desempenho dos dois. O intervalo de 80% conteve o valor real em 84% dos meses testados.',
+    fluxo: [
+      { titulo: 'IBGE e Banco Central', detalhe: 'APIs de dados abertos', icone: 'nuvem' },
+      { titulo: 'Ingestão Python', detalhe: 'Só baixa o que foi publicado de novo', icone: 'arquivo' },
+      { titulo: 'dbt + DuckDB', detalhe: 'Camadas silver e gold, com testes', icone: 'regras' },
+      { titulo: 'Modelos', detalhe: 'Previsão, intervalo e cenários', icone: 'api' },
+      { titulo: 'GitHub Actions', detalhe: 'Execução diária', icone: 'robo' },
+      { titulo: 'Power BI', detalhe: 'Painel publicado na web', icone: 'painel' },
+    ],
+    tecnologias: [
+      'Python',
+      'SQL',
+      'dbt',
+      'DuckDB',
+      'statsmodels',
+      'scikit-learn',
+      'LightGBM',
+      'MLflow',
+      'pytest',
+      'GitHub Actions',
+      'Docker',
+      'Power BI',
+      'DAX',
+      'Power Query (M)',
+      'TMDL / PBIP',
+    ],
+    resultados: [
+      { valor: '84%', rotulo: 'dos meses dentro do intervalo previsto (esperado: 80%)' },
+      { valor: '10 + 2', rotulo: 'telas para computador e para celular' },
+      { valor: '1x por dia', rotulo: 'atualização automática, sem servidor e sem custo' },
+    ],
+    aviso: 'Projeto de estudo com dados públicos. As previsões não são recomendação de investimento.',
+    cores: ['#8b5cf6', '#22d3ee'],
+    capa: '/projetos/radar-inflacao/capa.webp',
+    links: { aoVivo: PAINEL_RADAR, repositorio: 'https://github.com/glucas290/radar-inflacao' },
+    visualizacoes: [
+      { tipo: 'powerbi', rotulo: 'Painel ao vivo', url: PAINEL_RADAR, urlCelular: `${PAINEL_RADAR}&pageName=celular` },
+      {
+        tipo: 'galeria',
+        imagens: [
+          { src: '/projetos/radar-inflacao/01-resumo.webp', legenda: 'Resumo: modelo, mercado e IPCA real, mês a mês' },
+          { src: '/projetos/radar-inflacao/02-viloes.webp', legenda: 'Vilões do mês: o que mais pesou, por grupo e produto' },
+          { src: '/projetos/radar-inflacao/03-quanto.webp', legenda: 'Quanto subiu: um produto contra a inflação geral' },
+          { src: '/projetos/radar-inflacao/04-carrinho.webp', legenda: 'Meu carrinho: a inflação dos produtos que você compra' },
+          { src: '/projetos/radar-inflacao/05-filme.webp', legenda: 'O filme dos preços: os grupos em movimento ao longo de dois anos' },
+          { src: '/projetos/radar-inflacao/06-cenarios.webp', legenda: 'Cenários: a inflação daqui a um ano, com o dólar 10% mais caro' },
+          { src: '/projetos/radar-inflacao/07-palpite.webp', legenda: 'Seu palpite: a chance de o IPCA passar do seu número' },
+          { src: '/projetos/radar-inflacao/08-dinheiro.webp', legenda: 'Meu dinheiro: o salário acompanhou a inflação?' },
+          { src: '/projetos/radar-inflacao/09-sua.webp', legenda: 'Sua inflação: o índice com os pesos dos seus gastos' },
+          { src: '/projetos/radar-inflacao/10-placar.webp', legenda: 'Placar: quem chegou mais perto, o modelo ou o mercado' },
+          { src: '/projetos/radar-inflacao/11-celular.webp', legenda: 'As duas telas do celular' },
+        ],
+      },
+      {
+        tipo: 'fluxo',
+        etapas: [
+          { titulo: 'APIs do IBGE e do Banco Central', detalhe: 'SIDRA, SGS e Focus', icone: 'nuvem' },
+          { titulo: 'Bronze', detalhe: 'As respostas como chegam, baixadas só quando mudam', icone: 'arquivo' },
+          { titulo: 'Silver (dbt)', detalhe: 'Tipagem, regras de qualidade e quarentena', icone: 'regras' },
+          { titulo: 'Gold (dbt)', detalhe: 'Modelo estrela', icone: 'banco' },
+          { titulo: 'Modelos', detalhe: 'Previsão do mês, intervalo de confiança e cenários de 12 meses', icone: 'api' },
+          { titulo: 'CSVs no repositório', detalhe: 'Dados publicados a cada execução', icone: 'planilha' },
+          { titulo: 'Painel Power BI', detalhe: 'Atualizado todo dia', icone: 'painel' },
+          { titulo: 'GitHub Actions', detalhe: 'Orquestra o pipeline diariamente', icone: 'robo' },
+        ],
+      },
+      { tipo: 'codigo', rotulo: 'Medidas DAX', linguagem: 'DAX', arquivo: '/projetos/radar-inflacao/Medidas.dax' },
+    ],
+  },
   {
     slug: 'energia-sin-pipeline',
     titulo: 'Pipeline de Dados do Setor Elétrico',

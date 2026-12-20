@@ -1,9 +1,10 @@
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Plugin } from 'vite';
 import { perfil } from '../src/conteudo/perfil';
 import { projetos } from '../src/conteudo/projetos';
 import { site } from '../src/conteudo/site';
+import { lerArtigo, ordenarArtigos } from '../src/utilitarios/artigos';
 
 interface Meta {
   titulo: string;
@@ -75,6 +76,19 @@ function dadosEstruturados() {
   return `<script type="application/ld+json">${JSON.stringify(pessoa)}</script>`;
 }
 
+/** Lê os artigos (.md) da pasta de conteúdo, como o site faz no navegador. */
+function lerArtigos() {
+  const pasta = join(import.meta.dirname, '..', 'src', 'conteudo', 'artigos');
+  if (!existsSync(pasta)) return [];
+  const artigos = readdirSync(pasta)
+    .filter((arquivo) => arquivo.endsWith('.md') && !arquivo.startsWith('_'))
+    .flatMap((arquivo) => {
+      const artigo = lerArtigo(arquivo.replace(/\.md$/, ''), readFileSync(join(pasta, arquivo), 'utf-8'));
+      return artigo ? [artigo] : [];
+    });
+  return ordenarArtigos(artigos);
+}
+
 const META_INICIAL: Meta = {
   titulo: site.titulo,
   descricao: site.descricao,
@@ -106,7 +120,7 @@ export function paginasEstaticas(): Plugin {
       for (const projeto of projetos) {
         const meta = tagsMeta({
           titulo: `${projeto.titulo} — George Lucas | gldev`,
-          descricao: projeto.resumo,
+          descricao: projeto.descricaoSeo ?? projeto.resumo,
           caminho: `/projetos/${projeto.slug}`,
           imagem: `/og/${projeto.slug}.jpg`,
           tipo: 'article',
@@ -116,8 +130,22 @@ export function paginasEstaticas(): Plugin {
         writeFileSync(join(pasta, 'index.html'), htmlBase.replace(metaInicial, meta));
       }
 
+      const artigos = lerArtigos();
+      for (const artigo of artigos) {
+        const meta = tagsMeta({
+          titulo: `${artigo.titulo} — George Lucas | gldev`,
+          descricao: artigo.resumo || artigo.titulo,
+          caminho: `/artigos/${artigo.slug}`,
+          imagem: artigo.capa ?? site.imagemCompartilhamento,
+          tipo: 'article',
+        });
+        const pasta = join(pastaSaida, 'artigos', artigo.slug);
+        mkdirSync(pasta, { recursive: true });
+        writeFileSync(join(pasta, 'index.html'), htmlBase.replace(metaInicial, meta));
+      }
+
       const hoje = new Date().toISOString().slice(0, 10);
-      const enderecos = ['/', ...projetos.map((p) => `/projetos/${p.slug}`)];
+      const enderecos = ['/', ...projetos.map((p) => `/projetos/${p.slug}`), ...artigos.map((a) => `/artigos/${a.slug}`)];
       const sitemap = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',

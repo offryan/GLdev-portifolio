@@ -4,6 +4,7 @@ export const SECOES_MENU = [
   { id: 'habilidades', rotulo: 'Habilidades' },
   { id: 'projetos', rotulo: 'Projetos' },
   { id: 'experiencia', rotulo: 'Experiência' },
+  { id: 'artigos', rotulo: 'Artigos' },
   { id: 'contato', rotulo: 'Contato' },
 ] as const;
 

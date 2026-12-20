@@ -119,12 +119,13 @@ Abra o endereço que aparecer no terminal (normalmente http://localhost:5173).
 │   ├── documentos/          Currículo em PDF
 │   ├── og/                  Imagens de prévia dos links (LinkedIn, WhatsApp…)
 │   ├── projetos/            Imagens e arquivos de código de cada projeto
+│   ├── artigos/             Imagens dos artigos (crie a pasta ao publicar o primeiro)
 │   ├── robots.txt           Instruções para buscadores
 │   └── favicon.svg          Ícone da aba do navegador
 └── src/
-    ├── conteudo/            ✏️ TEXTOS DO SITE — edite aqui
+    ├── conteudo/            ✏️ TEXTOS DO SITE — edite aqui (artigos em conteudo/artigos, um .md cada)
     ├── tipos/               Formato de cada informação do conteúdo
-    ├── paginas/             Páginas: inicial, projeto e "não encontrada"
+    ├── paginas/             Páginas: inicial, projeto, artigo e "não encontrada"
     ├── secoes/              Blocos da página inicial (Abertura, Sobre, Projetos…)
     ├── componentes/
     │   ├── estrutura/       Menu, rodapé, barra de progresso, voltar ao topo e pular conteúdo
