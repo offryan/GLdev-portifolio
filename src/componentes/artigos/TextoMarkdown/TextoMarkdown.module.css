@@ -1,0 +1,178 @@
+.artigo {
+  font-size: 1.08rem;
+  line-height: 1.75;
+  color: var(--cor-texto-suave);
+}
+
+.artigo > * + * {
+  margin-top: 1.3em;
+}
+
+.artigo h2,
+.artigo h3,
+.artigo h4 {
+  color: var(--cor-texto);
+  line-height: 1.2;
+}
+
+.artigo h2 {
+  margin-top: 2.2em;
+  font-size: clamp(1.6rem, 3vw, 2rem);
+}
+
+.artigo h3 {
+  margin-top: 1.9em;
+  font-size: 1.35rem;
+}
+
+.artigo h4 {
+  margin-top: 1.6em;
+  font-size: 1.1rem;
+}
+
+.artigo strong {
+  color: var(--cor-texto);
+  font-weight: 600;
+}
+
+.artigo a {
+  color: var(--cor-ciano);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.artigo a:hover {
+  color: var(--cor-texto);
+}
+
+.artigo :not(pre) > code {
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-family: var(--fonte-mono);
+  font-size: 0.88em;
+  color: var(--cor-texto);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.artigo ul,
+.artigo ol {
+  padding-left: 1.4em;
+}
+
+.artigo li + li {
+  margin-top: 0.5em;
+}
+
+.artigo li::marker {
+  color: var(--cor-ciano);
+}
+
+.artigo blockquote {
+  margin-left: 0;
+  padding: 4px 0 4px 20px;
+  border-left: 3px solid var(--cor-violeta);
+  color: var(--cor-texto);
+  font-style: italic;
+}
+
+.artigo hr {
+  border: 0;
+  border-top: 1px solid var(--cor-borda);
+  margin: 2.4em 0;
+}
+
+.artigo figure {
+  margin: 2em 0;
+}
+
+.artigo figure img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--raio-pequeno);
+  border: 1px solid var(--cor-borda);
+}
+
+.artigo figcaption {
+  margin-top: 10px;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--cor-texto-fraco);
+}
+
+.codigo {
+  position: relative;
+  border-radius: var(--raio-pequeno);
+  border: 1px solid var(--cor-borda);
+  background: #080913;
+}
+
+.linguagem {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  font-family: var(--fonte-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--cor-texto-fraco);
+}
+
+.codigo pre {
+  margin: 0;
+  padding: 28px 20px 20px;
+  overflow-x: auto;
+  font-family: var(--fonte-mono);
+  font-size: 0.85rem;
+  line-height: 1.7;
+  color: var(--cor-texto);
+}
+
+.comentario {
+  color: #868db3;
+  font-style: italic;
+}
+
+.texto {
+  color: #86efac;
+}
+
+.palavra {
+  color: #c4b5fd;
+}
+
+.numero {
+  color: #fdba74;
+}
+
+.funcao {
+  color: #67e8f9;
+}
+
+.tabela {
+  overflow-x: auto;
+  border-radius: var(--raio-pequeno);
+  border: 1px solid var(--cor-borda);
+}
+
+.tabela table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.tabela th,
+.tabela td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.tabela th {
+  color: var(--cor-texto);
+  background: var(--cor-superficie);
+  font-weight: 600;
+}
+
+.tabela tr:last-child td {
+  border-bottom: 0;
+}

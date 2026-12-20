@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, ExternalLink } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { Projeto, Visualizacao } from '@/tipos/conteudo';
 import { DETALHES_VISUALIZACAO, rotuloVisualizacao } from '@/utilitarios/visualizacao';
 import { DiagramaFluxo } from '../DiagramaFluxo/DiagramaFluxo';
@@ -62,7 +62,7 @@ function ConteudoVisualizacao({ visualizacao, titulo }: { visualizacao: Visualiz
     case 'site':
       return <Incorporado url={visualizacao.url} titulo={titulo} altura={visualizacao.altura} />;
     case 'powerbi':
-      return <Incorporado url={visualizacao.url} titulo={titulo} />;
+      return <PainelPowerBi url={visualizacao.url} urlCelular={visualizacao.urlCelular} titulo={titulo} />;
     case 'video':
       return <Incorporado url={urlVideo(visualizacao.url)} titulo={titulo} />;
     case 'galeria':
@@ -86,20 +86,59 @@ function urlVideo(url: string) {
   return id ? `https://www.youtube-nocookie.com/embed/${id}` : url;
 }
 
-function Incorporado({ url, titulo, altura }: { url: string; titulo: string; altura?: number }) {
+/** Largura máxima (em px) em que o painel troca para a versão vertical do celular. */
+const LARGURA_CELULAR = 700;
+/** O Power BI soma uma barra de ~60 px sob o painel. */
+const ALTURA_RODAPE_POWER_BI = 60;
+/** Proporção da página "celular" do painel: 390 × 1728. */
+const PROPORCAO_CELULAR = 1728 / 390;
+
+function useTelaPequena() {
+  const consulta = `(max-width: ${LARGURA_CELULAR}px)`;
+  const [pequena, setPequena] = useState(() => window.matchMedia(consulta).matches);
+  useEffect(() => {
+    const lista = window.matchMedia(consulta);
+    const atualizar = () => setPequena(lista.matches);
+    lista.addEventListener('change', atualizar);
+    return () => lista.removeEventListener('change', atualizar);
+  }, [consulta]);
+  return pequena;
+}
+
+/**
+ * Painel do Power BI. No computador mantém a proporção 16:9 (mais a barra do
+ * Power BI); no celular, se houver versão vertical, usa a página "celular".
+ */
+function PainelPowerBi({ url, urlCelular, titulo }: { url: string; urlCelular?: string; titulo: string }) {
+  const celular = useTelaPequena() && Boolean(urlCelular);
+  if (!celular) {
+    // Sem versão vertical, vale a proporção padrão do site
+    return urlCelular ? (
+      <Incorporado url={url} titulo={titulo} altura={`calc(56.25cqw + ${ALTURA_RODAPE_POWER_BI}px)`} />
+    ) : (
+      <Incorporado url={url} titulo={titulo} />
+    );
+  }
+  return <Incorporado url={urlCelular as string} titulo={titulo} altura={`${PROPORCAO_CELULAR * 100}cqw`} />;
+}
+
+function Incorporado({ url, titulo, altura }: { url: string; titulo: string; altura?: number | string }) {
   const [carregou, setCarregou] = useState(false);
   return (
     <>
-      <div className={styles.incorporado} style={altura ? { aspectRatio: 'auto', height: altura } : undefined}>
-        {!carregou && <div className={styles.carregando}>Carregando…</div>}
-        <iframe
-          src={url}
-          title={titulo}
-          loading="lazy"
-          allow="fullscreen; clipboard-write; encrypted-media; picture-in-picture"
-          allowFullScreen
-          onLoad={() => setCarregou(true)}
-        />
+      {/* A caixa externa serve de referência para as medidas em cqw (largura do painel) */}
+      <div className={styles.caixaPainel}>
+        <div className={styles.incorporado} style={altura ? { aspectRatio: 'auto', height: altura } : undefined}>
+          {!carregou && <div className={styles.carregando}>Carregando…</div>}
+          <iframe
+            src={url}
+            title={titulo}
+            loading="lazy"
+            allow="fullscreen; clipboard-write; encrypted-media; picture-in-picture"
+            allowFullScreen
+            onLoad={() => setCarregou(true)}
+          />
+        </div>
       </div>
       <p className={styles.dica}>
         Não carregou?{' '}

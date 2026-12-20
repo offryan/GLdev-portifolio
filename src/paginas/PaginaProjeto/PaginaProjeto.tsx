@@ -19,7 +19,7 @@ export function PaginaProjeto() {
   const indice = projetos.findIndex((p) => p.slug === slug);
   const projeto = projetos[indice];
 
-  useMetadados(projeto && { titulo: `${projeto.titulo} — George Lucas | gldev`, descricao: projeto.resumo });
+  useMetadados(projeto && { titulo: `${projeto.titulo} — George Lucas | gldev`, descricao: projeto.descricaoSeo ?? projeto.resumo });
 
   if (!projeto) return <PaginaNaoEncontrada />;
 
@@ -164,6 +164,8 @@ export function PaginaProjeto() {
               </Revelar>
             </div>
           </div>
+
+          {projeto.aviso && <p className={styles.aviso}>{projeto.aviso}</p>}
         </section>
 
         {projetos.length > 1 && (

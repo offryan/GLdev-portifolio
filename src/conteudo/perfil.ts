@@ -33,7 +33,7 @@ export const perfil: Perfil = {
   numeros: [
     { valor: 83, sufixo: '%', rotulo: 'menos trabalho manual em Operações' },
     { valor: 5, sufixo: '+', rotulo: 'anos com dados, BI e automação' },
-    { valor: 7, rotulo: 'projetos publicados no GitHub' },
+    { valor: 8, rotulo: 'projetos publicados no GitHub' },
     { valor: 18, sufixo: 'mi+', rotulo: 'linhas processadas por pipeline' },
   ],
 

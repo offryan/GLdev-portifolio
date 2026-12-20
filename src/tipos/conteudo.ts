@@ -94,7 +94,12 @@ export interface EtapaSimulacao {
  */
 export type Visualizacao = { rotulo?: string } & (
   | { tipo: 'site'; url: string; /** Altura fixa da janela, em px (opcional). */ altura?: number }
-  | { tipo: 'powerbi'; url: string }
+  | {
+      tipo: 'powerbi';
+      url: string;
+      /** Endereço da versão vertical do painel, usada em telas de celular (opcional). */
+      urlCelular?: string;
+    }
   | { tipo: 'video'; url: string }
   | { tipo: 'galeria'; imagens: { src: string; legenda: string }[] }
   | { tipo: 'codigo'; linguagem: LinguagemCodigo; arquivo: string }
@@ -131,6 +136,14 @@ export interface Projeto {
   resumo: string;
   /** Texto abaixo do título na página do projeto (opcional; sem ele, usa o resumo). */
   subtitulo?: string;
+  /** Descrição para o Google e para o compartilhamento do link (opcional; sem ela, usa o resumo). */
+  descricaoSeo?: string;
+  /** Categorias extras em que o projeto também aparece nos filtros (opcional). */
+  tambemEm?: string[];
+  /** Etiquetas do cartão na lista (opcional; sem elas, usa as primeiras tecnologias). */
+  etiquetas?: string[];
+  /** Aviso exibido no fim da página do projeto (opcional). */
+  aviso?: string;
   /** Estudo de caso: o problema, como foi resolvido e o que mudou. */
   problema: string;
   solucao: string[];
@@ -142,4 +155,21 @@ export interface Projeto {
   capa?: string;
   links: { repositorio?: string; aoVivo?: string };
   visualizacoes: Visualizacao[];
+}
+
+/** Um artigo do blog. Cada artigo é um arquivo .md em src/conteudo/artigos. */
+export interface Artigo {
+  /** Nome do arquivo, sem .md; vira o endereço (gldev.com.br/artigos/<slug>). */
+  slug: string;
+  titulo: string;
+  /** Data de publicação no formato AAAA-MM-DD. */
+  data: string;
+  resumo: string;
+  tags: string[];
+  /** Imagem de capa (opcional), por exemplo '/artigos/meu-artigo/capa.webp'. */
+  capa?: string;
+  /** Texto do artigo, em Markdown. */
+  texto: string;
+  /** Tempo de leitura estimado, em minutos. */
+  minutos: number;
 }

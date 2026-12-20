@@ -266,3 +266,10 @@
     grid-template-columns: 1fr;
   }
 }
+
+.aviso {
+  padding-top: 28px;
+  border-top: 1px solid var(--cor-borda);
+  font-size: 0.85rem;
+  color: var(--cor-texto-fraco);
+}

@@ -40,6 +40,10 @@
   font-weight: 600;
 }
 
+.caixaPainel {
+  container-type: inline-size;
+}
+
 .incorporado {
   position: relative;
   aspect-ratio: 16 / 9.6;

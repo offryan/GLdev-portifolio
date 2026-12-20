@@ -1,0 +1,30 @@
+// Chance de o IPCA passar do palpite.
+// Usa os erros que o modelo cometeu no passado.
+Chance acima do palpite =
+VAR G = [Seu palpite]
+VAR P = [Modelo próximo mês]
+VAR R =
+    FILTER (
+        ALL ( backtest ),
+        backtest[modelo] = "combinacao" && NOT ISBLANK ( backtest[real] )
+    )
+RETURN
+    DIVIDE (
+        COUNTROWS ( FILTER ( R, P + backtest[real] - backtest[valor] > G ) ) + 0,
+        COUNTROWS ( R )
+    )
+
+// Efeito do dólar ou do atacado na simulação de cenários.
+Ajuste do fator =
+VAR F = SELECTEDVALUE ( Fator[codigo], "dolar" )
+RETURN
+    SELECTEDVALUE ( Choque[Variação], 0 )
+        * CALCULATE (
+            MAX ( sensibilidade[efeito_por_ponto] ),
+            REMOVEFILTERS (),
+            sensibilidade[fator] = F
+        )
+
+// O salário acompanhou a inflação?
+Poder de compra =
+DIVIDE ( 1 + [Reajuste informado], 1 + [IPCA 12 meses] ) - 1

@@ -17,13 +17,13 @@ function temPainelAoVivo(projeto: Projeto) {
 function filtrar(filtro: string) {
   if (filtro === TODOS) return projetos;
   if (filtro === AO_VIVO) return projetos.filter(temPainelAoVivo);
-  return projetos.filter((p) => p.categoria === filtro);
+  return projetos.filter((p) => p.categoria === filtro || p.tambemEm?.includes(filtro));
 }
 
 export function Projetos() {
   const [filtro, setFiltro] = useState(TODOS);
   const categorias = useMemo(
-    () => [TODOS, ...(projetos.some(temPainelAoVivo) ? [AO_VIVO] : []), ...new Set(projetos.map((p) => p.categoria))],
+    () => [TODOS, ...(projetos.some(temPainelAoVivo) ? [AO_VIVO] : []), ...new Set(projetos.flatMap((p) => [p.categoria, ...(p.tambemEm ?? [])]))],
     [],
   );
   const visiveis = filtrar(filtro);
