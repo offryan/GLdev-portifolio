@@ -131,9 +131,9 @@ O Claude **não deve** mesclar nem enviar direto para a `main` sem o George pedi
 Detalhes de domínio/DNS/certificado: `docs/PUBLICACAO.md`.
 
 **Passagem de responsabilidade (checklist para o Ryan e o George):**
-- [x] George é colaborador do repositório no GitHub (confirmar que a permissão é de escrita) — opcional: transferir a propriedade para ele
+- [x] George é colaborador do repositório no GitHub (permissão de escrita confirmada) — opcional: transferir a propriedade para ele
 - [ ] George entra no time da Vercel (ou o projeto é transferido para a conta dele)
-- [ ] Conferir que o domínio `gldev.com.br` está na conta do Registro.br do George (ou trocar o titular/contato)
+- [x] Domínio `gldev.com.br` na conta do Registro.br do George (ele tem o acesso)
 - [ ] George ativa verificação em duas etapas no GitHub, Vercel e Registro.br
 - [ ] Confirmar que o **`www.gldev.com.br`** tem certificado HTTPS válido (era um ponto pendente)
 - [ ] Opcional: preencher o link público da credencial PL-300 em `formacao.ts` (`link`)
